@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tasty Udupi Hotel</title>
+
+<style>
+*{box-sizing:border-box;font-family:Segoe UI;margin:0;padding:0}
+
+/* BACKGROUND */
+body{
+  background:linear-gradient(135deg,#ff512f,#dd2476);
+  color:white;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:rgba(0,0,0,0.3);
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+}
+
+/* LOGIN */
+#loginPage{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.glass{
+  width:300px;
+  padding:30px;
+  backdrop-filter:blur(15px);
+  background:rgba(255,255,255,0.2);
+  border-radius:15px;
+  text-align:center;
+}
+.glass input,button{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+}
+#error{color:#ffdede}
+
+/* PAGES */
+.page{display:none;padding:20px}
+
+/* HOME */
+.hero{
+  text-align:center;
+  padding:70px 20px;
+}
+.stats{
+  margin-top:15px;
+  font-size:18px;
+}
+
+/* MENU */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  margin:20px 0;
+}
+.food{
+  padding:20px;
+  background:rgba(255,255,255,0.25);
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+}
+.food:hover{transform:scale(1.05)}
+
+/* CONTACT */
+.contact{
+  max-width:350px;
+  margin:40px auto;
+  padding:25px;
+  background:rgba(255,255,255,0.25);
+  border-radius:15px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="glass">
+    <h2>🔐 Admin Login</h2>
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">Unlock Website</button>
+    <p id="error"></p>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+<nav>
+  <h3>TASTY UDUPI HOTEL</h3>
+  <div>
+    <a href="#" onclick="show('menu')">Menu</a>
+    <a href="#" onclick="show('contact')">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Authentic South Indian Taste 🍛</h1>
+  <p>Veg & Non-Veg Delights</p>
+  <div class="stats">
+    ⭐ 4.6 Rating | 👁️ 12K Views | 🛒 3K Orders
+  </div>
+</div>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="page">
+<nav>
+  <a href="#" onclick="show('home')">Home</a>
+  <a href="#" onclick="show('contact')">Contact</a>
+</nav>
+
+<h2>🥗 Veg</h2>
+<div class="menu-grid">
+  <div class="food" onclick="order('Masala Dosa')">Masala Dosa ₹60</div>
+  <div class="food" onclick="order('Idli Vada')">Idli Vada ₹40</div>
+</div>
+
+<h2>🍗 Non-Veg</h2>
+<div class="menu-grid">
+  <div class="food" onclick="order('Chicken Biryani')">Chicken Biryani ₹180</div>
+  <div class="food" onclick="order('Mutton Gravy')">Mutton Gravy ₹220</div>
+</div>
+
+<h2>🍟 Snacks</h2>
+<div class="menu-grid">
+  <div class="food" onclick="order('Samosa')">Samosa ₹20</div>
+  <div class="food" onclick="order('Bajji')">Bajji ₹25</div>
+</div>
+
+<h2>🥤 Drinks & 🍨 Ice Cream</h2>
+<div class="menu-grid">
+  <div class="food" onclick="order('Coke')">Coke ₹30</div>
+  <div class="food" onclick="order('Vanilla Ice Cream')">Vanilla ₹40</div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+<nav>
+  <a href="#" onclick="show('home')">Home</a>
+  <a href="#" onclick="show('menu')">Menu</a>
+</nav>
+
+<div class="contact">
+  <h2>TASTY UDUPI HOTEL</h2>
+  <p>📍 Adhiyaman Kottai</p>
+  <p>Dharmapuri – 636705</p>
+  <p>📞 9345824720</p>
+</div>
+</div>
+
+<script>
+function login(){
+  let u=user.value,p=pass.value;
+  if(u==="PUGHAL" && p==="561356"){
+    loginPage.style.display="none";
+    show('home');
+  }else{
+    error.innerText="Invalid Login ❌";
+  }
+}
+
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById(id).style.display='block';
+}
+
+function order(item){
+  alert("⭐ ⭐ ⭐ ⭐ ⭐\nOrder Placed!\n\n"+item+"\n\nThank you for ordering from TASTY UDUPI HOTEL ❤️");
+}
+</script>
+
+</body>
+</html>
